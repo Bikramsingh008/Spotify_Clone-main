@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Varela+Round&display=swap');
+
+body {
+    background: linear-gradient(135deg, #c2c46a, #191414);
+    font-family: 'Varela Round', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navbar */
+nav {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    height: 65px;
+    padding: 0 20px;
+}
+nav ul li {
+    padding: 0 15px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+nav ul li:hover {
+    color: #0b0b0b;
+}
+.brand img {
+    width: 44px;
+    margin-right: 8px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: #1db954;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 72vh;
+    width: 75%;
+    margin: 30px auto;
+    border-radius: 16px;
+    padding: 34px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('logo1.png') center/cover no-repeat;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    animation: fadeIn 0.8s ease;
+}
+
+
+/* Songs */
+.songItemContainer {
+    margin-top: 40px;
+}
+.songItem {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font:bold;
+    border-radius: 50px;
+    padding: 0 20px;
+    margin: 12px 0;
+    transition: all 0.3s ease;
+}
+.songItem:hover {
+    background: rgba(193, 27, 173, 0.2);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(237, 240, 238, 0.4);
+}
+.songItem img {
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+.songName {
+    flex: 1;
+    font-weight: 500;
+}
+.timeStamp {
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+}
+.timeStamp i {
+    cursor: pointer;
+    margin-left: 8px;
+    transition: color 0.3s;
+}
+.timeStamp i:hover {
+    font-size: large;
+    color: #d9d7d9;
+}
+
+/* Bottom Player */
+.bottom {
+    position: sticky;
+    bottom: 0;
+    height: 130px;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.4);
+}
+#myProgressBar {
+    width: 80%;
+    cursor: pointer;
+    accent-color: #f0f3f2;
+}
+.icons {
+    margin-top: 15px;
+}
+.icons i {
+    cursor: pointer;
+    margin: 0 12px;
+    transition: transform 0.2s, color 0.2s;
+}
+.icons i:hover {
+    transform: scale(1.2);
+    color: #bf24bf;
+}
+
+/* Song Info (left corner gif) */
+.songInfo {
+    position: absolute;
+    left: 5vw;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.songInfo img {
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    height: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+    .songItem {
+        flex-direction: row;
+        font-size: 0.9rem;
+    }
+    .songInfo {
+        left: 3vw;
+        font-size: 0.85rem;
+    }
+}
